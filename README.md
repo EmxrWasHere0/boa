@@ -1,6 +1,7 @@
 <p align="center">
-  <img src="branding/boa_original.png" alt="BOA Engine" width="360">
-</p>
+  <img src="https://raw.githubusercontent.com/EmxrWasHere0/boa/main/branding/boa_original.png"
+       alt="BOA Engine" width="360">
+</p><>
 
 <h3 align="center">Build your next 2D game with Python.</h3>
 
