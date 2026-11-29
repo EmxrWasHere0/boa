@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/EmxrWasHere0/boa/refs/heads/master/branding/boa_original.png"
+  <img src="branding/boa_original.png"
        alt="BOA Engine" width="360">
 </p>
 
