@@ -1,8 +1,8 @@
 import unittest
 import pygame
-from core.scene import Scene
-from core.scenemgr import SceneManager
-from core.animation import Animation, AnimationSequence, Wait
+from boa_engine.core.scene import Scene
+from boa_engine.core.scenemgr import SceneManager
+from boa_engine.core.animation import Animation, AnimationSequence, Wait
 
 
 class Graphics:
