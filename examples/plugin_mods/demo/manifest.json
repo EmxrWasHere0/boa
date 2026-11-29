@@ -1,0 +1,1 @@
+{"id":"demo","name":"Demo Plugin","version":"1.0.0","overrides":{"demo_text":"text.txt"},"entrypoint":"plugin.py"}

@@ -1,0 +1,5 @@
+# BOA 0.14.0 Preview 2
+Install packaging and pygame-ce. Extract over project. Demo starts in plugin_test.
+Manifest overrides maps registered asset names to relative files; last mod in resolved load order wins. AssetManager.get reloads changed assets; existing object references, playing audio, custom GPU keys and direct file loads are not replaced. Re-fetch and invalidate/rebuild scenes as needed. Listen to asset.override_changed.
+Plugins require explicit manager.mods.trust_plugin(id) after discovery; enable via manager.mods.enable(id). Revoke via revoke_plugin. Rescan clears trust. Hooks receive context with manager, assets, audio, settings, events, mod and listen(topic,callback). Context-owned listeners are removed on disable/unload. Python plugins run with process privileges; no sandbox, no rollback of arbitrary side effects. Only trust reviewed local code. Plugin failures recorded in manager.mods.plugins.errors; asset mods remain enabled. Shutdown via manager.mods.plugins.shutdown().
+Demo keys: 1 toggle mod, 2 trust demo, 3 ping, 4 revoke, ESC previous mod test. No external demo assets required.

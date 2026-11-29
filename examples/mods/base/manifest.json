@@ -1,0 +1,6 @@
+{
+  "id": "base",
+  "name": "base",
+  "version": "1.0.0",
+  "engine": ">=0.14.0,<1"
+}

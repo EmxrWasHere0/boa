@@ -1,0 +1,35 @@
+# Project metadata
+include LICENSE
+include README.md
+include CHANGELOG.md
+include THIRD_PARTY_NOTICES.md
+include pyproject.toml
+include boa_engine/py.typed
+
+# Documentation
+recursive-include docs *.md
+prune docs/archive
+
+# Engine source
+recursive-include boa_engine *.py
+
+# Branding
+recursive-include branding *.png *.svg
+
+# Examples and tests
+graft examples
+graft tests
+
+# Exclude build artifacts
+prune build
+prune dist
+prune .venv
+prune .git
+
+# Exclude temporary and sensitive files
+global-exclude __pycache__
+global-exclude *.py[cod]
+global-exclude *.egg-info
+global-exclude .DS_Store
+global-exclude .env
+global-exclude .pypirc

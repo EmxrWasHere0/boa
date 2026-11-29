@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boa-engine"
+dynamic = ["version"]
+description = "A Python game engine built on pygame-ce and SDL2"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["pygame-ce>=2.5.8", "packaging>=24"]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Topic :: Games/Entertainment"]
+
+[project.optional-dependencies]
+metrics = ["psutil>=5.9"]
+
+[tool.setuptools.dynamic]
+version = {attr = "boa_engine.core.version.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["boa_engine", "boa_engine.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+boa_engine = ["py.typed"]

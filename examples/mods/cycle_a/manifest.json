@@ -1,0 +1,9 @@
+{
+  "id": "cycle_a",
+  "name": "cycle_a",
+  "version": "1.0.0",
+  "engine": ">=0.14.0,<1",
+  "dependencies": {
+    "cycle_b": ""
+  }
+}
