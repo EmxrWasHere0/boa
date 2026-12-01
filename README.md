@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="branding/boa_original.png"
+  <img src="https://raw.githubusercontent.com/EmxrWasHere0/boa/refs/heads/master/branding/boa_original.png"
        alt="BOA Engine" width="360">
 </p>
 
 <h3 align="center">Build your next 2D game with Python.</h3>
 
 <p align="center">
-  <img alt="Release candidate" src="https://img.shields.io/badge/version-1.0.0rc1-403d96">
+  <img alt="Release candidate" src="https://img.shields.io/badge/version-1.0.0rc2-403d96">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
   <a href="https://pypi.org/project/boa-engine/"><img alt="PyPI" src="https://img.shields.io/pypi/v/boa-engine?color=403d96"></a>
   <a href="LICENSE"><img alt="GPLv3" src="https://img.shields.io/badge/license-GPLv3-blue"></a>
@@ -23,22 +23,22 @@
 
 BOA Engine is an open-source, code-first 2D game engine built with Python, pygame-ce and SDL2. It provides reusable systems for rendering, scene management, input, audio, user interfaces and extensibility, so developers can focus on building their games rather than rebuilding common infrastructure.
 
-> **Release status:** BOA Engine 1.0.0rc1 is a release candidate. Linux, Windows and macOS are target platforms; compatibility across all supported Python versions and platforms is still being validated.
+> **Release status:** BOA Engine 1.0.0rc2 is a release candidate. Linux, Windows and macOS are target platforms; compatibility across all supported Python versions and platforms is still being validated.
 
 ## Features
 
-| System | Capabilities |
-| --- | --- |
-| Rendering | SDL2 renderer, GPU texture caching, dirty rendering, virtual resolution, adaptive FPS and VSync |
-| Scenes | Scene groups, lifecycle management, layers and transitions |
-| Camera & animation | Camera movement, zoom, shake, animations and sprite sheets |
-| Input | Keyboard, mouse and controller input, controller hotplug and input mappings |
-| Audio | Sound effects, music, audio buses and playback controls |
-| Assets | Asset groups, lazy loading, preloading and resource lifecycle management |
-| UI | Text, images, buttons, containers, focus, popups, toasts and loading screens |
-| Events & settings | Event bus, scheduled events and persistent settings |
-| Modding | Mod manifests, dependency resolution, asset overrides and Python plugins |
-| Debugging | Performance profiler, debug HUD and optional system metrics |
+| System             | Capabilities                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| Rendering          | SDL2 renderer, GPU texture caching, dirty rendering, virtual resolution, adaptive FPS and VSync |
+| Scenes             | Scene groups, lifecycle management, layers and transitions                                      |
+| Camera & animation | Camera movement, zoom, shake, animations and sprite sheets                                      |
+| Input              | Keyboard, mouse and controller input, controller hotplug and input mappings                     |
+| Audio              | Sound effects, music, audio buses and playback controls                                         |
+| Assets             | Asset groups, lazy loading, preloading and resource lifecycle management                        |
+| UI                 | Text, images, buttons, containers, focus, popups, toasts and loading screens                    |
+| Events & settings  | Event bus, scheduled events and persistent settings                                             |
+| Modding            | Mod manifests, dependency resolution, asset overrides and Python plugins                        |
+| Debugging          | Performance profiler, debug HUD and optional system metrics                                     |
 
 ## Installation
 
@@ -46,7 +46,7 @@ BOA Engine is an open-source, code-first 2D game engine built with Python, pygam
 
 ### From PyPI
 
-Once the release candidate is published:
+Install the release candidate:
 
 ```bash
 python -m pip install --pre boa-engine
@@ -110,10 +110,10 @@ The distribution name is `boa-engine`; the Python import name is `boa_engine`. T
 
 ## Documentation
 
-- [Public API reference](docs/API.md)
-- [Runnable examples](examples/)
-- [Changelog](CHANGELOG.md)
-- [Release checklist](docs/RELEASE_CHECKLIST.md)
+- [Public API reference](https://github.com/EmxrWasHere0/boa/docs/API.md)
+- [Runnable examples](https://github.com/EmxrWasHere0/boa/examples/)
+- [Changelog](https://github.com/EmxrWasHere0/boa/CHANGELOG.md)
+- [Release checklist](https://github.com/EmxrWasHere0/boa/docs/RELEASE_CHECKLIST.md)
 
 ## Development
 
@@ -132,7 +132,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 - [x] Input, audio, assets and UI systems
 - [x] Mod and plugin infrastructure
 - [x] Public Python API and package structure
-- [ ] Release candidate validation and PyPI publication
+- [x] Release candidate validation and PyPI publication
 - [ ] BOA Engine 1.0 stable release
 - [ ] BOA Studio — visual scene editor, inspector and asset browser
 - [ ] Integrated play mode and game export tools

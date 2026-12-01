@@ -4,8 +4,9 @@ from .version import MOD_API_VERSION
 from .eventbus import publish
 from .dependencies import resolve, DependencyError
 
+
 class ModManager:
-    def __init__(self, root='mods', engine_version=MOD_API_VERSION):
+    def __init__(self, root="mods", engine_version=MOD_API_VERSION):
         self.root = Path(root)
         self.engine_version = engine_version
         self._mods = {}
@@ -25,14 +26,14 @@ class ModManager:
                 if not folder.is_dir() or folder.is_symlink():
                     continue
                 try:
-                    path = folder / 'manifest.json'
+                    path = folder / "manifest.json"
                     if path.is_symlink():
-                        raise ValueError('Symlink manifests are not supported')
+                        raise ValueError("Symlink manifests are not supported")
                     mod = Manifest.load(path)
                     if mod.id in mods or mod.id in duplicates:
                         duplicates.add(mod.id)
                         mods.pop(mod.id, None)
-                        raise ValueError(f'Duplicate mod ID: {mod.id}')
+                        raise ValueError(f"Duplicate mod ID: {mod.id}")
                     mods[mod.id] = mod
                 except (OSError, ValueError, TypeError, RecursionError) as exc:
                     errors[folder.name] = str(exc)
@@ -66,13 +67,14 @@ class ModManager:
         requested = self.requested - {mod_id}
         order = resolve(self._mods, requested, self.engine_version)
         if mod_id in order:
-            raise DependencyError(f'{mod_id} is required by another enabled mod')
+            raise DependencyError(f"{mod_id} is required by another enabled mod")
         result = self._apply(requested, order)
         self.save_profile()
         return result
 
     def _apply(self, requested, order):
         from .pluginmgr import local_file
+
         mods = [self._mods[key] for key in order]
         overrides = {}
         for mod in mods:
@@ -91,22 +93,25 @@ class ModManager:
     def trust_plugin(self, mod_id):
         self.get(mod_id)
         if self.plugins is None:
-            raise RuntimeError('No plugin manager attached')
+            raise RuntimeError("No plugin manager attached")
         self.plugins.trust(mod_id)
         self.plugins.sync(self.get(key) for key in self.enabled)
         publish(self, "plugin.trusted", mod_id=mod_id)
 
     def revoke_plugin(self, mod_id):
+        if self.plugins is None:
+            raise RuntimeError("No plugin manager attached")
         self.plugins.revoke(mod_id)
         publish(self, "plugin.revoked", mod_id=mod_id)
-
 
     def attach_settings(self, settings, profile="default"):
         """Opt-in persistence of requested mods, never executable trust."""
         self.settings, self.profile = settings, profile
         key = f"mods.{profile}.requested"
         if key not in settings.schema:
-            settings.register(key, [], validator=lambda v: all(isinstance(x, str) for x in v))
+            settings.register(
+                key, [], validator=lambda v: all(isinstance(x, str) for x in v)
+            )
 
     def restore_profile(self):
         if self.settings is None:

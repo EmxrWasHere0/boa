@@ -16,6 +16,11 @@ classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python
 [project.optional-dependencies]
 metrics = ["psutil>=5.9"]
 
+[project.urls]
+Repository = "https://github.com/EmxrWasHere0/boa"
+Issues = "https://github.com/EmxrWasHere0/boa/issues"
+Changelog = "https://github.com/EmxrWasHere0/boa/blob/master/CHANGELOG.md"
+
 [tool.setuptools.dynamic]
 version = {attr = "boa_engine.core.version.__version__"}
 

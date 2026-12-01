@@ -1,4 +1,5 @@
 """Explicitly trusted Python plugins; not a sandbox."""
+
 import runpy
 from .eventbus import publish
 from pathlib import Path
@@ -6,11 +7,11 @@ from pathlib import Path
 
 def local_file(root, relative):
     if not isinstance(relative, str) or Path(relative).is_absolute():
-        raise ValueError('Expected relative file path')
+        raise ValueError("Expected relative file path")
     root = root.resolve()
     path = (root / relative).resolve()
     if not path.is_relative_to(root) or not path.is_file():
-        raise ValueError(f'Invalid mod file: {relative}')
+        raise ValueError(f"Invalid mod file: {relative}")
     return path
 
 
@@ -52,18 +53,20 @@ class PluginManager:
         namespace = {}
         try:
             namespace = runpy.run_path(str(local_file(mod.path, mod.entrypoint)))
-            self.hook(namespace, 'on_load', context)
-            self.hook(namespace, 'on_enable', context)
+            self.hook(namespace, "on_load", context)
+            self.hook(namespace, "on_enable", context)
             self.active[mod.id] = (namespace, context)
             self.errors.pop(mod.id, None)
             publish(self.manager, "plugin.enabled", mod_id=mod.id)
         except (Exception, SystemExit) as exc:
             self.errors[mod.id] = f"{type(exc).__name__}: {exc}"
             self.cleanup(mod.id, namespace, context)
-            publish(self.manager, "plugin.error", mod_id=mod.id, error=self.errors[mod.id])
+            publish(
+                self.manager, "plugin.error", mod_id=mod.id, error=self.errors[mod.id]
+            )
 
     def cleanup(self, mod_id, namespace, context):
-        for hook in ('on_disable', 'on_unload'):
+        for hook in ("on_disable", "on_unload"):
             try:
                 self.hook(namespace, hook, context)
             except (Exception, SystemExit) as exc:
