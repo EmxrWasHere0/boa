@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0
+
+- Get GitHub Actions ready for auto-releases.
+- Give information about mod API.
+- Fix links in README.
+- Update versions on several files.
+- Add new variable for easier version call.
+
 ## 1.0.0rc2
 
 - Fix an error message in Mod Manager.

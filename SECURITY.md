@@ -4,6 +4,7 @@
 
 | Version | Supported |
 |---|---|
+| 1.0.0 | Yes |
 | 1.0.0 RC2 | Yes |
 | 1.0.0 RC1 | Yes |
 | Beta releases | No |

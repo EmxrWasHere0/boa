@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 dependencies = ["pygame-ce>=2.5.8", "packaging>=24"]
-classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Topic :: Games/Entertainment"]
+classifiers = ["Development Status :: 5 - Production/Stable", "Programming Language :: Python :: 3", "Topic :: Games/Entertainment"]
 
 [project.optional-dependencies]
 metrics = ["psutil>=5.9"]

@@ -1,6 +1,6 @@
 # Public API reference
 
-Import the following names from `boa_engine`. Signatures are derived from the Beta source; see implementation for detailed semantics.
+Import the following names from `boa_engine`. API signatures are based on the public interfaces exposed by BOA Engine; see implementation for detailed semantics.
 
 ## Quick start
 

@@ -1,4 +1,4 @@
-"""BOA Engine public API (beta). Imports are resolved lazily."""
+"""BOA Engine public API (1.0.0). Imports are resolved lazily."""
 from importlib import import_module
 from .core.version import __version__, __license__, __license_id__
 
