@@ -13,7 +13,7 @@ class PublicAPITest(unittest.TestCase):
             self.assertIs(getattr(boa_engine, cls.__name__), cls)
 
     def test_version(self):
-        self.assertEqual(boa_engine.__version__, "1.0.0rc2")
+        self.assertEqual(boa_engine.__version__, "1.0.0")
         self.assertEqual(boa_engine.ModManager().engine_version, MOD_API_VERSION)
 
     def test_unknown(self):
